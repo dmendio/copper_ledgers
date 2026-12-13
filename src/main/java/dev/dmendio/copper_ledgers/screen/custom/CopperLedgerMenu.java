@@ -59,13 +59,13 @@ public class CopperLedgerMenu extends AbstractContainerMenu {
         // Add 27 main inventory slots (3 rows × 9 columns)
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                this.addSlot(new LockedPlayerSlot(playerInventory, col + (row + 1) * 9, 8 + col * 18, 140 + row * 18));
+                this.addSlot(new LockedPlayerSlot(playerInventory, col + (row + 1) * 9, 8 + col * 18, 140 + row * 18, Slot.Section.INVENTORY));
             }
         }
 
         // Add 9 hotbar slots
         for (int col = 0; col < 9; col++) {
-            this.addSlot(new LockedPlayerSlot(playerInventory, col, 8 + col * 18, 198));
+            this.addSlot(new LockedPlayerSlot(playerInventory, col, 8 + col * 18, 198, Slot.Section.HOTBAR));
         }
 
         // Populate the ghost display from the current ledger data
@@ -203,7 +203,7 @@ public class CopperLedgerMenu extends AbstractContainerMenu {
      */
     private static class GhostSlot extends Slot {
         public GhostSlot(SimpleContainer container, int index, int x, int y) {
-            super(container, index, x, y);
+            super(container, index, x, y, Slot.Section.CONTAINER);
         }
 
         @Override
@@ -222,8 +222,8 @@ public class CopperLedgerMenu extends AbstractContainerMenu {
      * Items are displayed but cannot be taken — clicks are handled by the menu's clicked() override.
      */
     private static class LockedPlayerSlot extends Slot {
-        public LockedPlayerSlot(Inventory inventory, int index, int x, int y) {
-            super(inventory, index, x, y);
+        public LockedPlayerSlot(Inventory inventory, int index, int x, int y, Slot.Section section) {
+            super(inventory, index, x, y, section);
         }
 
         @Override

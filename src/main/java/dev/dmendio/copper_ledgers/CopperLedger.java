@@ -110,7 +110,7 @@ public class CopperLedger extends Item {
         // level.playSound(
         //     null,
         //     player.getX(), player.getY(), player.getZ(),
-        //     SoundEvents.COPPER_HIT,
+        //     SoundEvents.COPPER.hitSound(),
         //     SoundSource.PLAYERS,
         //     1.0f, 1.0f
         // );

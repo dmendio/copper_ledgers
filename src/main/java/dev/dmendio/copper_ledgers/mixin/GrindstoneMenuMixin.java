@@ -36,7 +36,7 @@ public abstract class GrindstoneMenuMixin extends AbstractContainerMenu {
     @Inject(method = "<init>(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/inventory/ContainerLevelAccess;)V", at = @At("TAIL"))
     private void replaceGrindstoneSlots(int containerId, Inventory playerInventory, ContainerLevelAccess access, CallbackInfo ci) {
         // Swap slot 0 (Top input)
-        this.slots.set(0, new Slot(this.repairSlots, 0, 49, 19) {
+        this.slots.set(0, new Slot(this.repairSlots, 0, 49, 19, Slot.Section.INPUT) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 boolean grindableLedger = stack.is(ModItems.COPPER_LEDGER) && (stack.get(ModComponents.LEDGER_CONTENTS) != null);

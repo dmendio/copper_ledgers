@@ -55,7 +55,7 @@ public abstract class AbstractContainerMenuMixin {
                             carried.set(ModComponents.LEDGER_CONTENTS, newContents);
                         }
 
-                        // player.playSound(SoundEvents.COPPER_HIT, 1.0f, 0.8f);
+                        SoundEvents.COPPER.hitSound().ifPresent(sound -> player.playSound(sound.value(), 1.0f, 0.8f));
                     } else {
                         carried.set(
                             ModComponents.LEDGER_CONTENTS, 
@@ -63,7 +63,7 @@ public abstract class AbstractContainerMenuMixin {
                                 ? new LedgerContents(List.of(clickedLedger.getItem()))
                                 : carriedContents.getItemsWithAdded(clickedLedger)
                         );
-                        // player.playSound(SoundEvents.COPPER_STEP);
+                        SoundEvents.COPPER.stepSound().ifPresent(sound -> player.playSound(sound.value()));
                     }
                     
                     ci.cancel();

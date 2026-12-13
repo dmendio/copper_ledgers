@@ -16,6 +16,7 @@ import dev.dmendio.copper_ledgers.component.LedgerContents;
 import dev.dmendio.copper_ledgers.component.ModComponents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
@@ -37,30 +38,36 @@ public abstract class AbstractContainerScreenMixin extends Screen {
     protected AbstractContainerMenu menu;
 
     @Shadow
-    protected @Nullable Slot hoveredSlot;
+    protected int leftPos;
 
     @Shadow
-    protected abstract List<Component> getTooltipFromContainerItem(final ItemStack itemStack);
+    protected int topPos;
+
+    @Shadow
+    protected abstract @Nullable SlotWidget getHoveredSlot();
 
     // Ledger tooltip for quick add/remove
-    @Inject(method = "extractTooltip", at = @At("HEAD"), cancellable = true)
-    private void addLedgerQuickAddTooltip(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, CallbackInfo ci) {
+    @Inject(method = "extractRenderState", at = @At("TAIL"))
+    private void addLedgerQuickAddTooltip(final GuiGraphicsExtractor graphics, CallbackInfo ci) {
 
         if ((
             (Screen)this) instanceof CreativeModeInventoryScreen creativeScreen && 
             !creativeScreen.isInventoryOpen()
         ) return;
 
-        if (this.hoveredSlot != null && this.hoveredSlot.hasItem()) {
+        SlotWidget hoveredWidget = this.getHoveredSlot();
+        Slot hoveredSlot = hoveredWidget != null ? hoveredWidget.slot() : null;
+
+        if (hoveredSlot != null && hoveredSlot.hasItem()) {
             ItemStack cursorStack = this.menu.getCarried();
-            ItemStack hoveredItem = this.hoveredSlot.getItem();
+            ItemStack hoveredItem = hoveredSlot.getItem();
 
             if (
                 (cursorStack != null && hoveredItem != null) &&
                 cursorStack.count() == 1 &&
                 cursorStack.is(ModItems.COPPER_LEDGER)
             ) {
-                String hoveredName = this.getTooltipFromContainerItem(hoveredItem).get(0).getString();
+                String hoveredName = Screen.getTooltipFromItem(this.minecraft, hoveredItem).get(0).getString();
 
                 String clickType = hoveredItem.is(ModItems.COPPER_LEDGER) ? "Shift+Click" : "Click";
 
@@ -102,12 +109,10 @@ public abstract class AbstractContainerScreenMixin extends Screen {
                     this.font, 
                     newTooltip,
                     hoveredItem.getTooltipImage(),
-                    mouseX,
-                    mouseY,
+                    graphics.mouseX(),
+                    graphics.mouseY(),
                     (Identifier)hoveredItem.get(DataComponents.TOOLTIP_STYLE)
                 );
-    
-                ci.cancel();
             }
         }
     }
@@ -117,11 +122,11 @@ public abstract class AbstractContainerScreenMixin extends Screen {
         method = "extractContents",
         at = @At(
             value = "INVOKE",
-            target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;extractSlots(Lnet/minecraft/client/gui/GuiGraphicsExtractor;II)V",
+            target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;extractSlots(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
             shift = At.Shift.AFTER
         )
     )
-    private void renderLedgerSlotIndicators(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+    private void renderLedgerSlotIndicators(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         ItemStack carried = this.menu.getCarried();
         if (carried.isEmpty() || !(carried.is(ModItems.COPPER_LEDGER))) {
             return;
@@ -142,8 +147,8 @@ public abstract class AbstractContainerScreenMixin extends Screen {
                 continue;
             }
 
-            int x = slot.x;
-            int y = slot.y;
+            int x = this.leftPos + slot.x;
+            int y = this.topPos + slot.y;
 
             if (contents.hasItem(slotStack.getItem())) {
                 graphics.fill(x, y, x + 16, y + 16, 0x60c0c0c0);
