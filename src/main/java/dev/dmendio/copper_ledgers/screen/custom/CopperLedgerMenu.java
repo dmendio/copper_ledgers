@@ -151,7 +151,7 @@ public class CopperLedgerMenu extends AbstractContainerMenu {
                 refreshGhostSlots();
                 broadcastChanges();
 
-                player.playSound(SoundEvents.COPPER_HIT, 1.0f, 0.8f);
+                // player.playSound(SoundEvents.COPPER_HIT, 1.0f, 0.8f);
 
             }
         } else {
@@ -169,7 +169,7 @@ public class CopperLedgerMenu extends AbstractContainerMenu {
                     refreshGhostSlots();
                     broadcastChanges();
 
-                    player.playSound(SoundEvents.COPPER_STEP);
+                    // player.playSound(SoundEvents.COPPER_STEP);
                 }
             }
         }

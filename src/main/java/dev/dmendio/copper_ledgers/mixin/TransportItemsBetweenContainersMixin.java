@@ -49,13 +49,13 @@ public class TransportItemsBetweenContainersMixin {
         // Play a sound if the golem is going through a ledger
         if (chestLedgers.size() >= 1) {
             Level level = golem.level();
-            level.playSound(
-                null,
-                golem.getX(), golem.getY(), golem.getZ(),
-                SoundEvents.COPPER_HIT,
-                SoundSource.PLAYERS,
-                1.0f, 1.0f
-            );
+            // level.playSound(
+            //     null,
+            //     golem.getX(), golem.getY(), golem.getZ(),
+            //     SoundEvents.COPPER_HIT,
+            //     SoundSource.PLAYERS,
+            //     1.0f, 1.0f
+            // );
             level.playSound(
                 null,
                 golem.getX(), golem.getY(), golem.getZ(),

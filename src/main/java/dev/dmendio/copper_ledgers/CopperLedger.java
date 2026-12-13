@@ -50,7 +50,7 @@ public class CopperLedger extends Item {
                 self.set(ModComponents.LEDGER_CONTENTS, newContents);
             }
 
-            player.playSound(SoundEvents.COPPER_HIT, 1.0f, 0.8f);
+            // player.playSound(SoundEvents.COPPER_HIT, 1.0f, 0.8f);
 
         } else {
             if (contents.items().size() == LedgerContents.MAX_ENTRIES) {
@@ -63,7 +63,7 @@ public class CopperLedger extends Item {
             );
             self.set(DataComponents.MAX_STACK_SIZE, 1);
 
-            player.playSound(SoundEvents.COPPER_STEP);
+            // player.playSound(SoundEvents.COPPER_STEP);
         }
 
         return true; //super.overrideStackedOnOther(self, slot, clickAction, player);
@@ -107,13 +107,13 @@ public class CopperLedger extends Item {
             ));
         }
 
-        level.playSound(
-            null,
-            player.getX(), player.getY(), player.getZ(),
-            SoundEvents.COPPER_HIT,
-            SoundSource.PLAYERS,
-            1.0f, 1.0f
-        );
+        // level.playSound(
+        //     null,
+        //     player.getX(), player.getY(), player.getZ(),
+        //     SoundEvents.COPPER_HIT,
+        //     SoundSource.PLAYERS,
+        //     1.0f, 1.0f
+        // );
         level.playSound(
             null,
             player.getX(), player.getY(), player.getZ(),
